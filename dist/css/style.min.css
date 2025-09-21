@@ -1,0 +1,1 @@
+.wave{width:100px;height:100px;animation:a 2s infinite;transform-origin:70% 70%}@keyframes a{0%{transform:rotate(0deg)}15%{transform:rotate(15deg)}30%{transform:rotate(-10deg)}45%{transform:rotate(15deg)}60%{transform:rotate(-10deg)}75%{transform:rotate(15deg)}to{transform:rotate(0deg)}}
