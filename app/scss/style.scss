@@ -1,16 +1,71 @@
-.wave {
-  width: 100px;
-  height: 100px;
-  animation: wave 2s infinite;
-  transform-origin: 70% 70%;
+// Змінні кольорів для зручності
+$primary-orange: #f37b54;
+$dark-grey: #343a40;
+$light-grey-bg: #f8f9fa;
+$left-column-bg: #e9ecef;
+
+body {
+  background-color: $light-grey-bg;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
 
-@keyframes wave {
-  0% { transform: rotate(0deg); }
-  15% { transform: rotate(15deg); }
-  30% { transform: rotate(-10deg); }
-  45% { transform: rotate(15deg); }
-  60% { transform: rotate(-10deg); }
-  75% { transform: rotate(15deg); }
-  100% { transform: rotate(0deg); }
+.resume-container {
+  max-width: 900px;
+  margin: 2rem auto;
+  box-shadow: 0 0 20px rgba(0,0,0,0.15);
+}
+
+.header-section {
+  background-color: $primary-orange;
+}
+
+.left-column {
+  background-color: $left-column-bg;
+  color: #555;
+
+  .section-title {
+    font-weight: bold;
+    color: $dark-grey;
+    padding-bottom: 5px;
+    border-bottom: 2px solid $primary-orange;
+    margin-bottom: 15px;
+    display: inline-block;
+  }
+
+  ul li {
+    margin-bottom: 8px;
+  }
+
+  .progress-bar {
+    background-color: $primary-orange;
+  }
+}
+
+.right-column {
+  background-color: #ffffff;
+
+  .section-title-dark {
+    font-weight: bold;
+    color: $dark-grey;
+    padding-bottom: 5px;
+    border-bottom: 2px solid $dark-grey;
+    margin-bottom: 15px;
+    display: inline-block;
+  }
+
+  .job-date {
+    color: $primary-orange;
+    font-weight: bold;
+  }
+}
+
+.linkedin-section {
+  background-color: $dark-grey;
+  color: #fff;
+  a {
+    text-decoration: none;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
 }
