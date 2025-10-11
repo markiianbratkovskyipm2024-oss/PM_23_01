@@ -28,6 +28,8 @@
     "imagemin": "^9.0.1"
   },
   "devDependencies": {
+    "bootstrap": "^5.3.8",
+    "gulp-file-include": "^2.3.0",
     "gulp-imagemin": "^7.1.0",
     "sass": "^1.93.0"
   }
