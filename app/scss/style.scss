@@ -1,27 +1,34 @@
-// Змінні кольорів для зручності
+// Змінні кольорів для зручності (оновлені)
 $primary-orange: #f37b54;
-$dark-grey: #343a40;
-$light-grey-bg: #f8f9fa;
-$left-column-bg: #e9ecef;
+$dark-grey: #343a40; // Основний колір для правої колонки
+$light-grey-bg: #f8f9fa; // Загальний фон сторінки
+$left-column-bg: #e9ecef; // Фоновий колір для лівої колонки (можна змінити на #F2F2F2 як у макеті 2)
+$secondary-text-color: #6c757d; // Колір для допоміжного тексту
 
 body {
   background-color: $light-grey-bg;
   font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color: $dark-grey; // Загальний колір тексту за замовчуванням
 }
 
 .resume-container {
   max-width: 900px;
   margin: 2rem auto;
   box-shadow: 0 0 20px rgba(0,0,0,0.15);
+  border-radius: 5px; // Додамо невеликий border-radius
+  overflow: hidden; // Щоб border-radius працював на дочірніх елементах
 }
 
 .header-section {
   background-color: $primary-orange;
+  color: #fff;
 }
 
 .left-column {
-  background-color: $left-column-bg;
+  background-color: $left-column-bg; // Можна змінити на світліший сірий, якщо хочете точної відповідності макету 2
   color: #555;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
 
   .section-title {
     font-weight: bold;
@@ -30,42 +37,95 @@ body {
     border-bottom: 2px solid $primary-orange;
     margin-bottom: 15px;
     display: inline-block;
+    font-size: 1.25rem; // Зробимо заголовки трохи більшими
   }
 
-  ul li {
+  .profile-pic-container {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 1rem;
+    border: 3px solid $primary-orange; // Рамка для фото
+    border-radius: 50%;
+    overflow: hidden;
+
+    .profile-pic {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; // Щоб фото завжди заповнювало контейнер
+    }
+  }
+
+  .contact-list li {
     margin-bottom: 8px;
+    i {
+      color: $primary-orange; // Іконки контактів помаранчеві
+    }
   }
 
-  .progress-bar {
-    background-color: $primary-orange;
+  .skill-item, .hobby-item {
+    span {
+      font-weight: 600;
+      display: block; // Щоб прогрес-бар був під текстом
+      margin-bottom: 5px;
+    }
+  }
+
+  .progress {
+    background-color: darken($left-column-bg, 10%); // Тло прогрес-бара
+    .progress-bar {
+      background-color: $primary-orange;
+    }
+  }
+
+  h5.fw-bold {
+    color: $dark-grey; // Заголовки освіти темні
+  }
+  p.text-muted {
+    color: $secondary-text-color !important; // Для часу в освіті
   }
 }
 
 .right-column {
-  background-color: #ffffff;
+  background-color: $dark-grey; // Темний фон для правої колонки
+  color: #fff; // Світлий текст
+  padding-top: 2rem;
+  padding-bottom: 2rem;
 
-  .section-title-dark {
+  .section-title-light {
     font-weight: bold;
-    color: $dark-grey;
+    color: $primary-orange; // Заголовки в правій колонці помаранчеві
     padding-bottom: 5px;
-    border-bottom: 2px solid $dark-grey;
+    border-bottom: 2px solid $primary-orange;
     margin-bottom: 15px;
     display: inline-block;
+    font-size: 1.25rem;
   }
 
   .job-date {
-    color: $primary-orange;
+    color: $primary-orange; // Дата роботи помаранчева
     font-weight: bold;
+  }
+
+  h5.fw-bold {
+    color: #fff; // Заголовки досвіду білі
+  }
+  p.text-white-50 {
+    color: rgba(255, 255, 255, 0.7) !important; // Для текстів референсів та дат
   }
 }
 
 .linkedin-section {
-  background-color: $dark-grey;
+  background-color: $primary-orange; // Колір лінкедін секції
   color: #fff;
+  border-radius: 0 0 5px 0; // Закруглення кутів внизу справа
   a {
+    color: #fff;
     text-decoration: none;
     &:hover {
       text-decoration: underline;
     }
+  }
+  .fa-linkedin {
+    color: #fff; // Іконка лінкедін біла
   }
 }
