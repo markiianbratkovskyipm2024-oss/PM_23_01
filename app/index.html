@@ -1,14 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Hello Gulp</title>
-    <link rel="stylesheet" href="css/style.min.css">
-</head>
+<html lang="uk">
+@@include('partials/_head.html')
 <body>
-<h1>Hello World</h1>
-<!-- Смайлик без анімації -->
-<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT71O57MU5zp2nE7RY5ggGLvuFlsLlwmaiEUWm0ESP3qYjEfatXST_EWaZLfnAOZ4VEZtg&usqp=CAU"
+
+<main class="container-fluid">
+    @@include('partials/_resume_content.html')
+</main>
+
+<script src="js/bootstrap.bundle.min.js"></script>
 <script src="js/main.min.js"></script>
 </body>
 </html>
