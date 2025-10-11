@@ -5,7 +5,7 @@ const rename = require("gulp-rename");
 const concat = require("gulp-concat");
 const uglify = require("gulp-uglify");
 const browserSync = require("browser-sync").create();
-const fileInclude = require("gulp-file-include"); // Додаємо file-include
+const fileInclude = require("gulp-file-include");
 
 // Копіювання Bootstrap CSS
 task("bootstrap-css", () => {
@@ -49,13 +49,24 @@ task("html", () => {
         .pipe(browserSync.stream());
 });
 
+// Таск для копіювання зображень
+task("images", () => {
+    return src("app/img/**/*.*") // Беремо всі файли з папки img та її підпапок
+        .pipe(dest("dist/img"))   // Копіюємо їх у dist/img
+        .pipe(browserSync.stream());
+});
+
 // BrowserSync
 task("serve", () => {
     browserSync.init({ server: { baseDir: "dist" } });
-    watch("app/scss/**/*.scss", series("scss")); // Оновлено для відстеження всіх scss файлів
+    watch("app/scss/**/*.scss", series("scss"));
     watch("app/js/*.js", series("js"));
-    watch("app/**/*.html", series("html")); // Оновлено для відстеження всіх html файлів
+    watch("app/**/*.html", series("html"));
+    watch("app/img/**/*.*", series("images")); // Стежимо за зображеннями
 });
 
 // Default task
-task("default", series(parallel("html", "scss", "js", "bootstrap-css", "bootstrap-js"), "serve"));
+task("default", series(
+    parallel("html", "scss", "js", "bootstrap-css", "bootstrap-js", "images"), // Запускаємо images
+    "serve"
+));

@@ -2,21 +2,21 @@
 $primary-orange: #f37b54;
 $dark-grey: #343a40; // Основний колір для правої колонки
 $light-grey-bg: #f8f9fa; // Загальний фон сторінки
-$left-column-bg: #e9ecef; // Фоновий колір для лівої колонки (можна змінити на #F2F2F2 як у макеті 2)
+$left-column-bg: #e9ecef; // Фоновий колір для лівої колонки
 $secondary-text-color: #6c757d; // Колір для допоміжного тексту
 
 body {
   background-color: $light-grey-bg;
   font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  color: $dark-grey; // Загальний колір тексту за замовчуванням
+  color: $dark-grey;
 }
 
 .resume-container {
   max-width: 900px;
   margin: 2rem auto;
   box-shadow: 0 0 20px rgba(0,0,0,0.15);
-  border-radius: 5px; // Додамо невеликий border-radius
-  overflow: hidden; // Щоб border-radius працював на дочірніх елементах
+  border-radius: 5px;
+  overflow: hidden;
 }
 
 .header-section {
@@ -25,7 +25,7 @@ body {
 }
 
 .left-column {
-  background-color: $left-column-bg; // Можна змінити на світліший сірий, якщо хочете точної відповідності макету 2
+  background-color: $left-column-bg;
   color: #555;
   padding-top: 2rem;
   padding-bottom: 2rem;
@@ -37,63 +37,68 @@ body {
     border-bottom: 2px solid $primary-orange;
     margin-bottom: 15px;
     display: inline-block;
-    font-size: 1.25rem; // Зробимо заголовки трохи більшими
+    font-size: 1.25rem;
   }
 
   .profile-pic-container {
     width: 150px;
     height: 150px;
     margin: 0 auto 1rem;
-    border: 3px solid $primary-orange; // Рамка для фото
+    border: 3px solid $primary-orange;
     border-radius: 50%;
     overflow: hidden;
 
     .profile-pic {
       width: 100%;
       height: 100%;
-      object-fit: cover; // Щоб фото завжди заповнювало контейнер
+      object-fit: cover;
     }
   }
 
   .contact-list li {
     margin-bottom: 8px;
     i {
-      color: $primary-orange; // Іконки контактів помаранчеві
+      color: $primary-orange;
     }
   }
 
   .skill-item, .hobby-item {
     span {
       font-weight: 600;
-      display: block; // Щоб прогрес-бар був під текстом
+      display: block;
       margin-bottom: 5px;
     }
   }
 
   .progress {
-    background-color: darken($left-column-bg, 10%); // Тло прогрес-бара
+    // =================================================================
+    //                           ОСЬ ВИПРАВЛЕННЯ
+    // =================================================================
+    background-color: #d3d9df; // Замінено функцію darken() на конкретний колір
+    // =================================================================
+
     .progress-bar {
       background-color: $primary-orange;
     }
   }
 
   h5.fw-bold {
-    color: $dark-grey; // Заголовки освіти темні
+    color: $dark-grey;
   }
   p.text-muted {
-    color: $secondary-text-color !important; // Для часу в освіті
+    color: $secondary-text-color !important;
   }
 }
 
 .right-column {
-  background-color: $dark-grey; // Темний фон для правої колонки
-  color: #fff; // Світлий текст
+  background-color: $dark-grey;
+  color: #fff;
   padding-top: 2rem;
   padding-bottom: 2rem;
 
   .section-title-light {
     font-weight: bold;
-    color: $primary-orange; // Заголовки в правій колонці помаранчеві
+    color: $primary-orange;
     padding-bottom: 5px;
     border-bottom: 2px solid $primary-orange;
     margin-bottom: 15px;
@@ -102,22 +107,22 @@ body {
   }
 
   .job-date {
-    color: $primary-orange; // Дата роботи помаранчева
+    color: $primary-orange;
     font-weight: bold;
   }
 
   h5.fw-bold {
-    color: #fff; // Заголовки досвіду білі
+    color: #fff;
   }
   p.text-white-50 {
-    color: rgba(255, 255, 255, 0.7) !important; // Для текстів референсів та дат
+    color: rgba(255, 255, 255, 0.7) !important;
   }
 }
 
 .linkedin-section {
-  background-color: $primary-orange; // Колір лінкедін секції
+  background-color: $primary-orange;
   color: #fff;
-  border-radius: 0 0 5px 0; // Закруглення кутів внизу справа
+  border-radius: 0 0 5px 0;
   a {
     color: #fff;
     text-decoration: none;
@@ -126,6 +131,6 @@ body {
     }
   }
   .fa-linkedin {
-    color: #fff; // Іконка лінкедін біла
+    color: #fff;
   }
 }
