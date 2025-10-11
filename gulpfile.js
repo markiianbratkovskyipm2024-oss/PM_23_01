@@ -4,21 +4,27 @@ const cssnano = require("gulp-cssnano");
 const rename = require("gulp-rename");
 const concat = require("gulp-concat");
 const uglify = require("gulp-uglify");
-const imagemin = require("gulp-imagemin");
 const browserSync = require("browser-sync").create();
+const fileInclude = require("gulp-file-include"); // Додаємо file-include
 
-// Hello World
-task("hello", (done) => {
-    console.log("Hello World");
-    done();
+// Копіювання Bootstrap CSS
+task("bootstrap-css", () => {
+    return src("node_modules/bootstrap/dist/css/bootstrap.min.css")
+        .pipe(dest("dist/css"));
 });
 
-// SCSS
+// Копіювання Bootstrap JS
+task("bootstrap-js", () => {
+    return src("node_modules/bootstrap/dist/js/bootstrap.bundle.min.js")
+        .pipe(dest("dist/js"));
+});
+
+// SCSS -> CSS
 task("scss", () => {
     return src("app/scss/*.scss")
         .pipe(sass())
         .pipe(cssnano())
-        .pipe(rename({suffix: ".min"}))
+        .pipe(rename({ suffix: ".min" }))
         .pipe(dest("dist/css"))
         .pipe(browserSync.stream());
 });
@@ -32,17 +38,13 @@ task("js", () => {
         .pipe(browserSync.stream());
 });
 
-// Images
-task("images", () => {
-    return src("app/img/*")
-        .pipe(imagemin())
-        .pipe(dest("dist/imgs"))
-        .pipe(browserSync.stream());
-});
-
-// HTML
+// HTML збірка з partials
 task("html", () => {
     return src("app/*.html")
+        .pipe(fileInclude({
+            prefix: '@@',
+            basepath: '@file'
+        }))
         .pipe(dest("dist"))
         .pipe(browserSync.stream());
 });
@@ -50,11 +52,10 @@ task("html", () => {
 // BrowserSync
 task("serve", () => {
     browserSync.init({ server: { baseDir: "dist" } });
-    watch("app/scss/*.scss", series("scss"));
+    watch("app/scss/**/*.scss", series("scss")); // Оновлено для відстеження всіх scss файлів
     watch("app/js/*.js", series("js"));
-    watch("app/img/*", series("images"));
-    watch("app/*.html", series("html"));
+    watch("app/**/*.html", series("html")); // Оновлено для відстеження всіх html файлів
 });
 
-// Default
-task("default", series("hello", parallel("scss", "js", "images", "html"), "serve"));
+// Default task
+task("default", series(parallel("html", "scss", "js", "bootstrap-css", "bootstrap-js"), "serve"));
