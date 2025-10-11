@@ -1,18 +1,13 @@
 # Dependencies
 /node_modules
 
-# Build output folder
+# Build output
 /dist
 
-# IDE configuration folders
+# IDE configuration
 /.idea
 /vscode
 
-# Log files
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# Operating system files
+# OS generated files
 .DS_Store
 Thumbs.db
