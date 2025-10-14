@@ -7,3 +7,6 @@ $text-color-dark: #555;           // Dark text for white background
 
 // Fonts
 $main-font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+// Base font size for calculations
+$base-font-size: 1rem; // Додано для коректної роботи математичних операцій

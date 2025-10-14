@@ -1,24 +1,57 @@
 @use '../utils/variables' as *;
 
-.sidebar {
-  background-color: $sidebar-bg;
-  color: $text-color;
-  box-shadow: 5px 0 15px rgba(0, 0, 0, 0.05);
+// --- ДОДАНО MIXIN ДЛЯ ІКОНОК (ЗАВДАННЯ 4) ---
+@mixin icon-style($size: 1.2rem) {
+  color: $primary-color;
+  font-size: $size;
+  display: inline-block;
+  width: 25px;
+  text-align: center;
+}
 
-  .section-title {
+// --- ДОДАНО ПЛЕЙСХОЛДЕР ДЛЯ НАСЛІДУВАННЯ (ЗАВДАННЯ 4) ---
+%progress-base {
+  height: 8px;
+  border-radius: 0.25rem;
+  overflow: hidden;
+}
+
+.sidebar {
+  // Тут можуть бути стилі для основного фону сайдбару, якщо він не orange-section
+  // background-color: $sidebar-bg;
+  // color: $text-color;
+  // box-shadow: 5px 0 15px rgba(0, 0, 0, 0.05);
+
+  .orange-section {
+    // Вже має стилі з _layout.scss
+  }
+
+  .section-title-dark {
     color: $secondary-color;
     border-bottom: 2px solid $primary-color;
     padding-bottom: 0.5rem;
     margin-bottom: 1.5rem;
+    // --- ЗАСТОСУВАННЯ МАТЕМАТИЧНОЇ ОПЕРАЦІЇ (ЗАВДАННЯ 4) ---
     font-size: $base-font-size * 1.25;
   }
 
-  ul li i {
-    color: $primary-color;
-    font-size: 1.2rem;
+  // --- ЗАСТОСУВАННЯ MIXIN (ЗАВДАННЯ 4) ---
+  ul.list-unstyled li i {
+    @include icon-style(1.2rem);
   }
 
-  .progress .progress-bar {
-    background-color: $primary-color;
+  // --- ЗАСТОСУВАННЯ EXTEND (ЗАВДАННЯ 4) ---
+  .progress {
+    @extend %progress-base;
+    .progress-bar {
+      background-color: $primary-color;
+    }
+  }
+
+  // Спеціальний стиль для Contact list, що наслідує основний стиль прогрес-бару для візуальної демонстрації extend
+  .progress-placeholder {
+    @extend %progress-base;
+    background-color: $secondary-color;
+    margin-bottom: 0.5rem;
   }
 }
