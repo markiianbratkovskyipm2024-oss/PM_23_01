@@ -19,12 +19,14 @@ task("bootstrap-js", () => {
         .pipe(dest("dist/js"));
 });
 
-// SCSS -> CSS
+// SCSS -> CSS (ОНОВЛЕНО ДЛЯ LAB 3)
 task("scss", () => {
-    return src("app/scss/*.scss")
-        .pipe(sass())
+    // 1. Беремо тільки головний файл main.scss, який імпортує всі інші
+    return src("app/scss/main.scss")
+        .pipe(sass().on('error', sass.logError)) // Додано обробку помилок SCSS
         .pipe(cssnano())
-        .pipe(rename({ suffix: ".min" }))
+        // 2. Перейменовуємо фінальний файл на index.min.css
+        .pipe(rename("index.min.css"))
         .pipe(dest("dist/css"))
         .pipe(browserSync.stream());
 });
@@ -51,8 +53,8 @@ task("html", () => {
 
 // Таск для копіювання зображень
 task("images", () => {
-    return src("app/img/**/*.*") // Беремо всі файли з папки img та її підпапок
-        .pipe(dest("dist/img"))   // Копіюємо їх у dist/img
+    return src("app/img/**/*.*")
+        .pipe(dest("dist/img"))
         .pipe(browserSync.stream());
 });
 
@@ -62,11 +64,11 @@ task("serve", () => {
     watch("app/scss/**/*.scss", series("scss"));
     watch("app/js/*.js", series("js"));
     watch("app/**/*.html", series("html"));
-    watch("app/img/**/*.*", series("images")); // Стежимо за зображеннями
+    watch("app/img/**/*.*", series("images"));
 });
 
 // Default task
 task("default", series(
-    parallel("html", "scss", "js", "bootstrap-css", "bootstrap-js", "images"), // Запускаємо images
+    parallel("html", "scss", "js", "bootstrap-css", "bootstrap-js", "images"),
     "serve"
 ));
