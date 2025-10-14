@@ -1,18 +1,9 @@
-// app/scss/utils/_variables.scss
-
 // Colors
-$primary-color: #dd650e;
-$secondary-color: #353535;
-$light-gray-color: #ffffff;
-$text-color: #555;
-$sidebar-bg: #ffffff;
-$main-content-bg: #f9f9f9;
-$professional-identity-bg: #353535;
+$primary-color: #f47b20;           // Orange
+$secondary-color: #353535;         // Dark Grey
+$text-color-light: #ffffff;      // White
+$subtitle-color: #f9c49a;          // Light Orange for subtitle
+$text-color-dark: #555;           // Dark text for white background
 
 // Fonts
 $main-font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-$base-font-size: 16px;
-
-// Spacing
-$base-padding: 1rem;
-$section-margin-bottom: 2.5rem;

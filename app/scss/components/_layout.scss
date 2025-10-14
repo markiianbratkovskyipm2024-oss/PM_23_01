@@ -1,0 +1,80 @@
+@use '../utils/variables' as *;
+
+.resume-container {
+  max-width: 960px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.15);
+  background: $text-color-light;
+}
+
+// === Sections with Orange Background ===
+.orange-section {
+  background-color: $primary-color;
+  color: $text-color-light;
+
+  .section-title-light {
+    border-bottom: 2px solid $text-color-light;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+    display: inline-block;
+  }
+
+  ul li i { width: 25px; }
+
+  .progress {
+    background-color: rgba(0,0,0,0.2);
+    height: 8px;
+    .progress-bar { background-color: $text-color-light; }
+  }
+}
+
+// === Sections with Dark Grey Background ===
+.dark-section {
+  background-color: $secondary-color;
+  color: $text-color-light;
+
+  .section-title-light {
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+    i { color: $primary-color; margin-right: 1rem; }
+  }
+
+  .job-item {
+    border-left: 2px solid $primary-color;
+    padding-left: 1.5rem;
+    padding-bottom: 1rem;
+    margin-left: 0.5rem;
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: 5px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: $primary-color;
+    }
+
+    &:last-child { border-left: none; }
+  }
+
+  .text-main-color { color: $primary-color; }
+}
+
+// === Sections with White Background ===
+.section-title-dark {
+  color: $secondary-color;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  display: inline-block;
+  border-bottom: 2px solid $primary-color;
+  padding-bottom: 0.5rem;
+}
+
+.progress {
+  height: 8px;
+  .progress-bar { background-color: $primary-color; }
+}
+
+.text-main-color { color: $primary-color; }
