@@ -1,0 +1,42 @@
+// Стилі для правої колонки (Sidebar)
+.right-column {
+  background-color: $dark-grey;
+  color: $white-color;
+  padding-top: $section-margin-bottom;
+  padding-bottom: $section-margin-bottom;
+
+  .section-title-light {
+    @include section-title($primary-orange);
+    color: $primary-orange;
+  }
+
+  .job-date {
+    color: $primary-orange;
+    font-weight: bold;
+  }
+
+  h5.fw-bold {
+    color: $white-color;
+  }
+  p.text-white-50 {
+    color: rgba(255, 255, 255, 0.7) !important;
+  }
+}
+
+.linkedin-section {
+  background-color: $primary-orange;
+  color: $white-color;
+  a {
+    // Демонстрація наслідування
+    @extend %interactive-element;
+    color: $white-color;
+    text-decoration: none;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+  .fa-linkedin {
+    color: $white-color;
+  }
+}
+

@@ -1,0 +1,81 @@
+// Загальні стилі та стилі для лівої колонки (Main Content)
+
+body {
+  background-color: $light-grey-bg;
+  font-family: $main-font;
+  color: $dark-grey;
+}
+
+.resume-container {
+  max-width: 900px;
+  margin: 2rem auto;
+  box-shadow: 0 0 20px rgba(0,0,0,0.15);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+// Стиль-шаблон для наслідування за допомогою @extend
+%interactive-element {
+  transition: opacity 0.3s ease;
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.left-column {
+  background-color: $left-column-bg;
+  color: #555;
+  padding-top: $section-margin-bottom;
+  padding-bottom: $section-margin-bottom;
+
+  .section-title {
+    @include section-title($primary-orange); // Використання міксина
+    color: $dark-grey;
+  }
+
+  .profile-pic-container {
+    // Демонстрація математичних операцій
+    width: $pic-size + ($pic-border-width * 2);
+    height: $pic-size + ($pic-border-width * 2);
+    margin: 0 auto $base-padding;
+    border: $pic-border-width solid $primary-orange;
+    border-radius: 50%;
+    overflow: hidden;
+
+    // Демонстрація вкладеності селекторів
+    .profile-pic {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .contact-list li {
+    margin-bottom: 8px;
+    i {
+      color: $primary-orange;
+    }
+  }
+
+  .skill-item, .hobby-item {
+    span {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 5px;
+    }
+  }
+
+  .progress {
+    background-color: $progress-bar-bg;
+    .progress-bar {
+      background-color: $primary-orange;
+    }
+  }
+
+  h5.fw-bold {
+    color: $dark-grey;
+  }
+  p.text-muted {
+    color: $secondary-text-color !important;
+  }
+}

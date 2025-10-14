@@ -1,0 +1,8 @@
+// 1. Спочатку імпортуємо змінні та міксини, щоб вони були доступні скрізь
+@import 'utils/variables';
+
+// 2. Потім імпортуємо компоненти
+@import 'components/header';
+@import 'components/main-content';
+@import 'components/sidebar';
+
