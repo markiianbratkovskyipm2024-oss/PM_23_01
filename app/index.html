@@ -1,11 +1,21 @@
 <!DOCTYPE html>
-<html lang="uk">
-@@include('partials/_head.html')
+<html lang="en">
+<head>
+    @@include('partials/_head.html')
+</head>
 <body>
 
-<main class="container-fluid">
-    @@include('partials/_resume_content.html')
-</main>
+<div class="container resume-container my-5">
+    <div class="row">
+        <div class="col-lg-4 sidebar">
+            @@include('partials/_sidebar.html')
+        </div>
+
+        <div class="col-lg-8 main-content">
+            @@include('partials/_main_content.html')
+        </div>
+    </div>
+</div>
 
 <script src="js/bootstrap.bundle.min.js"></script>
 <script src="js/main.min.js"></script>

@@ -1,27 +1,18 @@
-// --- Кольори ---
-$primary-orange: #f37b54;
-$dark-grey: #343a40;
-$light-grey-bg: #f8f9fa;
-$left-column-bg: #e9ecef;
-$secondary-text-color: #6c757d;
-$white-color: #fff;
-$progress-bar-bg: #d3d9df;
+// app/scss/utils/_variables.scss
 
-// --- Шрифти ---
+// Colors
+$primary-color: #dd650e;
+$secondary-color: #353535;
+$light-gray-color: #ffffff;
+$text-color: #555;
+$sidebar-bg: #ffffff;
+$main-content-bg: #f9f9f9;
+$professional-identity-bg: #353535;
+
+// Fonts
 $main-font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+$base-font-size: 16px;
 
-// --- Відступи та розміри ---
+// Spacing
 $base-padding: 1rem;
-$section-margin-bottom: 2rem;
-$pic-size: 150px;
-$pic-border-width: 3px;
-
-// --- Міксини ---
-@mixin section-title($border-color) {
-  font-weight: bold;
-  padding-bottom: 5px;
-  border-bottom: 2px solid $border-color;
-  margin-bottom: 15px;
-  display: inline-block;
-  font-size: 1.25rem;
-}
+$section-margin-bottom: 2.5rem;
