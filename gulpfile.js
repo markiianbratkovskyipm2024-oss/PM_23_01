@@ -53,7 +53,7 @@ task("html", () => {
 
 // Таск для копіювання зображень
 task("images", () => {
-    return src("app/img/**/*.*")
+    return src("app/img/**/*.*", {encoding: false})
         .pipe(dest("dist/img"))
         .pipe(browserSync.stream());
 });
