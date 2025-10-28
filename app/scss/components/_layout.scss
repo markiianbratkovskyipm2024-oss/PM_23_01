@@ -77,7 +77,7 @@
   border: 2px solid $text-color-light; // Біла рамка
 }
 
-/* --- ДОДАНО: Стилі для підкреслення заголовків --- */
+/* --- ОНОВЛЕНО: Стилі для підкреслення заголовків (як на фото) --- */
 
 // Базовий стиль для підкреслення
 %underline-base {
@@ -85,13 +85,27 @@
   padding-bottom: 0.75rem;
   border-bottom: none !important;
 
+  // ::after - це ЛІНІЯ (тонка, 1px)
   &::after {
     content: '';
     position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 4px;
+    height: 1px;
+    /* Колір визначається нижче для кожної секції */
+  }
+
+  // ::before - це БЛОК (товстий, 3px)
+  &::before {
+    content: '';
+    position: absolute;
+    bottom: -1px; // Позиціонуємо на 1px нижче лінії (щоб загальна висота була 3px)
+    left: 0;
+    width: 15%; // Ширина блоку (як у вашому старому коді)
+    height: 3px;
+    z-index: 1; // Блок має бути над лінією
+    /* Колір визначається нижче для кожної секції */
   }
 }
 
@@ -100,14 +114,22 @@
   .section-title-light.underline-start {
     @extend %underline-base;
     &::after {
-      background: linear-gradient(to right, $secondary-color 15%, $text-color-light 15%);
+      background: $text-color-light; // Колір лінії (білий)
+    }
+    &::before {
+      background: $secondary-color; // Колір блоку (темний)
     }
   }
 
   .section-title-light.underline-end {
     @extend %underline-base;
     &::after {
-      background: linear-gradient(to left, $secondary-color 15%, $text-color-light 15%);
+      background: $text-color-light; // Колір лінії (білий)
+    }
+    &::before {
+      background: $secondary-color; // Колір блоку (темний)
+      left: auto; // Скидаємо 'left'
+      right: 0; // Встановлюємо 'right' для вирівнювання по кінцю
     }
   }
 }
@@ -117,7 +139,11 @@
   .section-title-light.underline-start {
     @extend %underline-base;
     &::after {
-      background: linear-gradient(to right, $primary-color 15%, rgba(255, 255, 255, 0.25) 15%);
+      // Колір лінії (напівпрозорий білий, як у вашому старому коді)
+      background: rgba(255, 255, 255, 0.25);
+    }
+    &::before {
+      background: $primary-color; // Колір блоку (помаранчевий)
     }
   }
 }
@@ -126,6 +152,10 @@
 .section-title-dark.underline-start {
   @extend %underline-base;
   &::after {
-    background: linear-gradient(to right, $primary-color 15%, rgba($secondary-color, 0.15) 15%);
+    // Колір лінії (напівпрозорий темний, як у вашому старому коді)
+    background: rgba($secondary-color, 0.15);
+  }
+  &::before {
+    background: $primary-color; // Колір блоку (помаранчевий)
   }
 }

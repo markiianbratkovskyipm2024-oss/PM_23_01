@@ -1,10 +1,19 @@
 @use '../utils/variables' as *;
 
 .resume-main-header {
-  background-color: $secondary-color;
+  // 1. Це фон "рамки" (padding) - білий
+  background-color: $text-color-light;
+
+  // 2. Це сам внутрішній блок - чорний
+  .header-content-box {
+    background-color: $secondary-color; // Темно-сірий/чорний
+  }
+
+  // h1 буде білим через клас 'text-white' в HTML
   h1 { letter-spacing: 2px; }
+
   .subtitle {
-    color: $subtitle-color;
+    color: $subtitle-color; // Залишається помаранчевим
     letter-spacing: 1px;
   }
 }
