@@ -1,7 +1,7 @@
 @use '../utils/variables' as *;
 
 .resume-container {
-  max-width: 960px; // <-- ПОВЕРТАЄМО ЦЕЙ РЯДОК
+  max-width: 960px;
   box-shadow: 0 0 25px rgba(0,0,0,0.15);
   background: $text-color-light;
 }
@@ -13,7 +13,7 @@
   padding: 1.5rem; // Використовуємо p-4 еквівалент
 
   .section-title-light {
-    border-bottom: 2px solid $text-color-light;
+    /* 'border-bottom' видалено для стилів підкреслення */
     padding-bottom: 0.5rem;
     margin-bottom: 1rem;
     display: inline-block;
@@ -49,7 +49,7 @@
   font-weight: 700;
   margin-bottom: 1rem;
   display: inline-block;
-  border-bottom: 2px solid $primary-color;
+  /* 'border-bottom' видалено для стилів підкреслення */
 }
 
 .progress {
@@ -58,3 +58,63 @@
 }
 
 .text-main-color { color: $primary-color; }
+
+// ЗМІНЕНО: Додано !important, щоб гарантовано
+// перевизначити 'padding' з класу .dark-section
+.px-1cm {
+  padding-left: 1cm !important;
+  padding-right: 1cm !important;
+}
+
+/* --- ДОДАНО: Стилі для підкреслення заголовків --- */
+
+// Базовий стиль для підкреслення
+%underline-base {
+  position: relative;
+  padding-bottom: 0.75rem;
+  border-bottom: none !important;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+  }
+}
+
+// -- Для помаранчевих секцій --
+.orange-section {
+  .section-title-light.underline-start {
+    @extend %underline-base;
+    &::after {
+      background: linear-gradient(to right, $secondary-color 15%, $text-color-light 15%);
+    }
+  }
+
+  .section-title-light.underline-end {
+    @extend %underline-base;
+    &::after {
+      background: linear-gradient(to left, $secondary-color 15%, $text-color-light 15%);
+    }
+  }
+}
+
+// -- Для темних секцій --
+.dark-section {
+  .section-title-light.underline-start {
+    @extend %underline-base;
+    &::after {
+      background: linear-gradient(to right, $primary-color 15%, rgba(255, 255, 255, 0.25) 15%);
+    }
+  }
+}
+
+// -- Для білих секцій --
+.section-title-dark.underline-start {
+  @extend %underline-base;
+  &::after {
+    background: linear-gradient(to right, $primary-color 15%, rgba($secondary-color, 0.15) 15%);
+  }
+}

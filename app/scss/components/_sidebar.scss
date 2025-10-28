@@ -17,21 +17,15 @@
 }
 
 .sidebar {
-  // Тут можуть бути стилі для основного фону сайдбару, якщо він не orange-section
-  // background-color: $sidebar-bg;
-  // color: $text-color;
-  // box-shadow: 5px 0 15px rgba(0, 0, 0, 0.05);
-
   .orange-section {
     // Вже має стилі з _layout.scss
   }
 
   .section-title-dark {
     color: $secondary-color;
-    border-bottom: 2px solid $primary-color;
+    // ЗМІНЕНО: 'border-bottom' видалено
     padding-bottom: 0.5rem;
     margin-bottom: 1.5rem;
-    // --- ЗАСТОСУВАННЯ МАТЕМАТИЧНОЇ ОПЕРАЦІЇ (ЗАВДАННЯ 4) ---
     font-size: $base-font-size * 1.25;
   }
 
@@ -48,7 +42,6 @@
     }
   }
 
-  // Спеціальний стиль для Contact list, що наслідує основний стиль прогрес-бару для візуальної демонстрації extend
   .progress-placeholder {
     @extend %progress-base;
     background-color: $secondary-color;
