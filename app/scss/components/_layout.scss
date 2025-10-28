@@ -62,8 +62,19 @@
 // ЗМІНЕНО: Додано !important, щоб гарантовано
 // перевизначити 'padding' з класу .dark-section
 .px-1cm {
-  padding-left: 1cm !important;
-  padding-right: 1cm !important;
+  // --- ЗМІНЕНО: ВСТАНОВЛЕНО РОЗМІРИ ~426x63px ---
+
+  // Встановлюємо вертикальний padding 10px (щоб отримати висоту ~63px)
+  // Горизонтальний padding залишаємо 1cm
+  padding: 10px 1cm !important;
+
+  margin-top: 1.5rem;
+
+  // Додаємо горизонтальні margin (546px - 426px = 120px / 2 = 60px)
+  margin-left: 60px;
+  margin-right: 60px;
+
+  border: 2px solid $text-color-light; // Біла рамка
 }
 
 /* --- ДОДАНО: Стилі для підкреслення заголовків --- */
