@@ -16,7 +16,7 @@
     /* 'border-bottom' видалено для стилів підкреслення */
     padding-bottom: 0.5rem;
     margin-bottom: 1rem;
-    display: inline-block;
+    // display: inline-block; // <-- ЗМІНЕНО: Цей рядок видалено
   }
 
   ul li i { width: 25px; }
@@ -48,7 +48,7 @@
   color: $secondary-color;
   font-weight: 700;
   margin-bottom: 1rem;
-  display: inline-block;
+  // display: inline-block; // <-- ЗМІНЕНО: Цей рядок видалено
   /* 'border-bottom' видалено для стилів підкреслення */
 }
 
