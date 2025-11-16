@@ -159,3 +159,32 @@
     background: $primary-color; // Колір блоку (помаранчевий)
   }
 }
+
+
+/* --- СТИЛІ ДЛЯ ЛАБОРАТОРНОЇ 4 (ЗАВДАННЯ 2) --- */
+
+// Стиль для прихованого контенту
+.collapsible-content.hidden {
+  display: none;
+}
+
+// Стилі для анімації стрілки
+.content-toggler {
+  transition: transform 0.3s ease-in-out;
+  color: $text-color-light; // (За замовчуванням для темних секцій)
+}
+
+// Колір стрілки для білих секцій
+.p-4 .content-toggler {
+  color: $secondary-color;
+}
+
+// Колір стрілки для помаранчевих секцій
+.orange-section .content-toggler {
+  color: $text-color-light;
+}
+
+// Клас для обертання стрілки
+.content-toggler.rotate-180 {
+  transform: rotate(180deg);
+}
