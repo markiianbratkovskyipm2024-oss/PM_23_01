@@ -1,0 +1,26 @@
+{
+  "personalData": {
+    "firstName": "Robert",
+    "lastName": "L. Alvarez"
+  },
+  "jobExperience": [
+    {
+      "company": "Creative Agency . Chicago",
+      "period": "2020-Present",
+      "title": "SENIOR WEB DESIGNER",
+      "description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry."
+    },
+    {
+      "company": "Creative Market . United Kingdom",
+      "period": "2015-2020",
+      "title": "GRAPHIC DESIGNER",
+      "description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry."
+    },
+    {
+      "company": "Marketing Agency . United Kingdom",
+      "period": "2013-2015",
+      "title": "MARKETING MANAGER",
+      "description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry."
+    }
+  ]
+}

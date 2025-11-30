@@ -1,90 +1,26 @@
-/**
- * Лабораторна робота 4
- * Виконання завдань з маніпуляції DOM
- */
-
-// Весь код виконується після завантаження DOM
 document.addEventListener('DOMContentLoaded', () => {
 
-    // --- Завдання 1: Встановлення імені користувача ---
-    // (Припускаємо, що в index.html h1 має id="personName")
-    const fullName = "Robert L. Alvarez";
-    const nameElement = document.getElementById('personName');
-
-    if (nameElement) {
-        // Встановлюємо текстовий вміст, як вимагає завдання
-        nameElement.textContent = fullName;
-    } else {
-        console.warn('Елемент з id="personName" не знайдено для Завдання 1.');
-    }
-
-    // --- Завдання 2: Перемикачі видимості (Toggle) ---
-    // Знаходимо всі іконки-перемикачі
+    // 1. Логіка перемикачів (з ЛР4)
     const togglers = document.querySelectorAll('.content-toggler');
-
     togglers.forEach(toggler => {
         toggler.addEventListener('click', (event) => {
-            const clickedToggler = event.currentTarget;
-
-            // 1. Знаходимо батьківський блок (секцію)
-            // .closest() знаходить найближчого предка, що відповідає селектору
-            const section = clickedToggler.closest('section, .dark-section, .p-4');
-
+            const section = event.currentTarget.closest('section, .dark-section, .p-4');
             if (section) {
-                // 2. Знаходимо в ньому блок з контентом
                 const content = section.querySelector('.collapsible-content');
-
-                if (content) {
-                    // Перемикаємо клас 'hidden' для приховування/показу
-                    content.classList.toggle('hidden');
-                }
+                if (content) content.classList.toggle('hidden');
             }
-
-            // 3. Перемикаємо клас 'rotate-180' на самій стрілці
-            clickedToggler.classList.toggle('rotate-180');
+            event.currentTarget.classList.toggle('rotate-180');
         });
     });
 
-    // --- Завдання 3: Динамічна генерація контенту ---
+    // 2. Логіка завантаження JSON (ЛР5)
 
-    // 1. Оголошуємо масив даних (Досвід роботи)
-    const jobExperienceData = [
-        {
-            company: 'Creative Agency . Chicago',
-            period: '2020-Present',
-            title: 'SENIOR WEB DESIGNER',
-            description: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s."
-        },
-        {
-            company: 'Creative Market . United Kingdom',
-            period: '2015-2020',
-            title: 'GRAPHIC DESIGNER',
-            description: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s."
-        },
-        {
-            company: 'Marketing Agency . United Kingdom',
-            period: '2013-2015',
-            title: 'MARKETING MANAGER',
-            description: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s."
-        }
-    ];
-
-    // 2. Функція для генерації розмітки
+    // Функція рендеру
     function renderJobExperience(data) {
         const container = document.getElementById('job-experience-container');
+        if (!container) return;
 
-        // Охоронець (якщо контейнер не знайдено)
-        if (!container) {
-            console.error('Контейнер "job-experience-container" не знайдено для Завдання 3.');
-            return;
-        }
-
-        // 3. Очищення контейнера
-        container.innerHTML = '';
-
-        // 4. Генерація та вставка нової розмітки
-        // Використовуємо .map() для трансформації даних в HTML і .join() для об'єднання
-        const markup = data.map(job => `
+        container.innerHTML = data.map(job => `
             <div class="job-entry mb-4">
                 <div class="row">
                     <div class="col-md-4">
@@ -98,11 +34,28 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
             </div>
         `).join('');
-
-        container.innerHTML = markup;
     }
 
-    // 5. Виклик функції
-    renderJobExperience(jobExperienceData);
-
+    // AJAX запит
+    fetch('data.json') // Gulp скопіював його в корінь dist, тому шлях просто 'data.json'
+        .then(response => {
+            if (!response.ok) throw new Error('Помилка мережі');
+            return response.json();
+        })
+        .then(data => {
+            // Вставка імені
+            const nameEl = document.getElementById('personName');
+            if (nameEl && data.personalData) {
+                nameEl.textContent = `${data.personalData.firstName} ${data.personalData.lastName}`;
+            }
+            // Вставка робіт
+            if (data.jobExperience) {
+                renderJobExperience(data.jobExperience);
+            }
+        })
+        .catch(error => {
+            console.error('Error loading JSON:', error);
+            const container = document.getElementById('job-experience-container');
+            if (container) container.innerHTML = '<p style="color:red">Error loading data.</p>';
+        });
 });
