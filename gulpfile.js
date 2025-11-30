@@ -19,13 +19,11 @@ task("bootstrap-js", () => {
         .pipe(dest("dist/js"));
 });
 
-// SCSS -> CSS (ОНОВЛЕНО ДЛЯ LAB 3)
+// SCSS -> CSS
 task("scss", () => {
-    // 1. Беремо тільки головний файл main.scss, який імпортує всі інші
     return src("app/scss/main.scss")
-        .pipe(sass().on('error', sass.logError)) // Додано обробку помилок SCSS
+        .pipe(sass().on('error', sass.logError))
         .pipe(cssnano())
-        // 2. Перейменовуємо фінальний файл на index.min.css
         .pipe(rename("index.min.css"))
         .pipe(dest("dist/css"))
         .pipe(browserSync.stream());
@@ -51,6 +49,13 @@ task("html", () => {
         .pipe(browserSync.stream());
 });
 
+// --- НОВА ЗАДАЧА: Копіювання JSON ---
+task("json", () => {
+    return src("app/data.json") // Беремо файл з app/
+        .pipe(dest("dist"))     // Кладемо в корінь dist/
+        .pipe(browserSync.stream());
+});
+
 // Таск для копіювання зображень
 task("images", () => {
     return src("app/img/**/*.*", {encoding: false})
@@ -61,14 +66,18 @@ task("images", () => {
 // BrowserSync
 task("serve", () => {
     browserSync.init({ server: { baseDir: "dist" } });
+
     watch("app/scss/**/*.scss", series("scss"));
     watch("app/js/*.js", series("js"));
     watch("app/**/*.html", series("html"));
     watch("app/img/**/*.*", series("images"));
+
+    // Слідкуємо за змінами в JSON
+    watch("app/data.json", series("json"));
 });
 
-// Default task
+// Default task (додали "json" у список parallel)
 task("default", series(
-    parallel("html", "scss", "js", "bootstrap-css", "bootstrap-js", "images"),
+    parallel("html", "scss", "js", "json", "bootstrap-css", "bootstrap-js", "images"),
     "serve"
 ));
